@@ -1,76 +1,124 @@
-import React, { useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import { addUser } from '../../UserSlice'
+import React, { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { addUser } from "../../infoSlice/Infoslice";
 
 const Form = () => {
-  const [name, setName] = useState("")
-  const [email, setEmail] = useState("")
+  const dispatch = useDispatch();
+  const users = useSelector((state) => state.user)
 
-  const users = useSelector(state => state.users)
-  const dispatch = useDispatch()
+  const [formData, setFormData] = useState({
+    image: "",
+    name: "",
+    email: "",
+    phone: "",
+    enroll: "",
+    date: "",
+  });
 
-  const handleSubmit = (event) => {
-    event.preventDefault()
+  const handleChange = (e) => {
+    const { name, value } = e.target;
 
-    const lastId = users.length > 0 ? users[users.length - 1].id : 0
+    setFormData((prevent) => ({
+      ...prevent,
+      [name]: value,
+    }));
+  };
 
-    dispatch(addUser({
-      id: lastId + 1,
-      name,
-      email 
-    }))
+  const handleSubmit = (e) => {
+    e.preventDefault();
 
-    setName("")
-    setEmail("")
-  }
+    const lastId = users.length > 0 ? users[users.length - 1].id : 0;
+    console.log(users);
+    
+    dispatch(
+      addUser({
+        id: lastId + 1,
+        ...formData,
+      })
+    );
+
+    setFormData({
+      image: "",
+      name: "",
+      email: "",
+      phone: "",
+      enroll: "",
+      date: "",
+    });
+  };
 
   return (
-    <div className="flex w-full h-screen justify-center items-center bg-gray-900 text-white px-4">
-      <div className="w-full max-w-md bg-gray-800 p-6 rounded-xl shadow-lg">
-        <h3 className="text-2xl font-semibold mb-4 text-center">Add New User</h3>
+    <div className="flex w-[380px] h-screen justify-center items-center px-4 text-black">
+      <div className="w-full bg-[#F2EAE1] p-6 rounded-xl shadow-lg">
+        <h3 className="text-2xl font-semibold mb-4 text-yellow text-center">
+          Add Student
+        </h3>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4 grid">
 
-          <div>
-            <label className="block mb-1 text-sm font-medium" htmlFor="name">
-              Name:
-            </label>
-            <input
-              id="name"
-              type="text"
-              value={name}
-              placeholder="Enter name"
-              onChange={e => setName(e.target.value)}
-              required
-              className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg outline-none focus:ring-2 focus:ring-blue-400"
-            />
-          </div>
+          <input
+            type="text"
+            name="image"
+            placeholder="Image link"
+            value={formData.image}
+            onChange={handleChange}
+            className="p-2 rounded border outline-none"
+          />
 
-          <div>
-            <label className="block mb-1 text-sm font-medium" htmlFor="email">
-              Email:
-            </label>
-            <input
-              id="email"
-              type="email"
-              value={email}
-              placeholder="Enter email"
-              onChange={e => setEmail(e.target.value)}
-              required
-              className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg outline-none focus:ring-2 focus:ring-blue-400"
-            />
-          </div>
+          <input
+            type="text"
+            name="name"
+            placeholder="Firstname"
+            value={formData.name}
+            onChange={handleChange}
+            className="p-2 rounded border outline-none"
+          />
+
+          <input
+            type="email"
+            name="email"
+            placeholder="Email"
+            value={formData.email}
+            onChange={handleChange}
+            className="p-2 rounded border outline-none"
+          />
+
+          <input
+            type="number"
+            name="phone"
+            placeholder="Phone number"
+            value={formData.phone}
+            onChange={handleChange}
+            className="p-2 rounded border outline-none"
+          />
+
+          <input
+            type="number"
+            name="enroll"
+            placeholder="Enroll number"
+            value={formData.enroll}
+            onChange={handleChange}
+            className="p-2 rounded border outline-none"
+          />
+
+          <input
+            type="date"
+            name="date"
+            value={formData.date}
+            onChange={handleChange}
+            className="p-2 rounded border outline-none"
+          />
 
           <button
             type="submit"
-            className="w-full py-2 bg-blue-500 hover:bg-blue-600 rounded-lg text-white font-medium transition">
+            className="w-full py-2 bg-blue-500 hover:bg-blue-600 rounded-lg text-white font-medium transition"
+          >
             Submit
           </button>
-
         </form>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Form
+export default Form;

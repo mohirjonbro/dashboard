@@ -1,8 +1,8 @@
 import { configureStore } from '@reduxjs/toolkit'
-import userReducer from './UserSlice'
+import { infoSlice } from '../../infoSlice/Infoslice'
 
 export const store = configureStore({
   reducer: {
-    users: userReducer   // MUHIM
+    users:  infoSlice
   }
 })

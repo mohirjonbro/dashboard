@@ -1,20 +1,20 @@
 export const userList = [
   {
     id: 1,
-    name: "Yousaf Khan",
-    email: "yousaft1@gmail.com",
+    name: "temut",
+    email: "temur@gmail.com",
     status: "active"
   },
   {
     id: 2,
-    name: "Khalil",
-    email: "khalil@gmail.com",
-    status: "inactive"
+    name: "ALI",
+    email: "ALI@gmail.com",
+    status: "is notactive"
   },
   {
     id: 3,
-    name: "Muhammad Yousaf",
-    email: "yousaft1@gmail.com",
-    status: "active"
+    name: "bobur",
+    email: "bobur@gmail.com",
+    status: "is not active"
   }
 ];

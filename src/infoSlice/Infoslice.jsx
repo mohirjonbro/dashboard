@@ -1,24 +1,29 @@
 import { createSlice } from "@reduxjs/toolkit";
+import axios from "axios";
 
-const infoSlice = createSlice({
-  name: "info",
-  initialState: {
-    users: [],
-  },
-  reducers: {
-    addUser: (state, action) => {
-      state.users.push(action.payload);
-    },
-    deleteUser: (state, action) => {
-      state.users = state.users.filter(user => user.id !== action.payload);
-    },
-    editUser: (state, action) => {
-      state.users = state.users.map(user =>
-        user.id === action.payload.id ? action.payload : user
-      );
-    },
-  },
-});
+const initialState = {
+    value: [],
+}
 
-export const { addUser, deleteUser, editUser } = infoSlice.actions;
-export default infoSlice.reducer;
+const url = "https://691c956b3aaeed735c916984.mockapi.io/students"
+
+export const infoSlice = createSlice({
+    name: "user",
+    initialState,
+    reducers: {
+        addUser: (state, action) => {
+            state.value = [action.payload]
+            axios.post(url, state.value[0])
+        },
+        deleteUser: (state, action) => {
+            axios.delete(`${url}/${action.payload}`)
+        },
+        editUser: (state, action) => {
+            axios.put(`${url}/${action.payload.id}`, action.payload)
+        }
+    }
+})
+
+export const { addUser, deleteUser, editUser } = infoSlice.actions
+
+export default infoSlice.reducer

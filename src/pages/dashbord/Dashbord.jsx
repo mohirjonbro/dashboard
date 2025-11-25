@@ -13,7 +13,7 @@ const Dashboard = ({ setSigned }) => {
 
   return (
     <div className={`
-      fixed min-h-screen bg-[#F2EAE1] p-4 transition-all duration-300
+    min-h-screen bg-[#F2EAE1] p-4 transition-all duration-300
       ${isOpen ? "w-64" : "w-0 overflow-hidden"}
     `}>
       
@@ -55,13 +55,14 @@ const Dashboard = ({ setSigned }) => {
       </ul>
 
       <div className="absolute bottom-6 w-full flex justify-center">
+      <Link to="/">
         <button 
-          onClick={() => setSigned(false)} 
-          className="flex items-center gap-2 text-red-500 hover:text-red-700 transition"
-        >
+          onClick={ () => setSigned(false)} 
+          className="flex items-center gap-2 text-red-500 hover:text-red-700 transition" >
           <span>Logout</span>
           <HiOutlineLogout className="text-xl" />
         </button>
+      </Link>
       </div>
 
     </div>
