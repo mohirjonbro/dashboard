@@ -8,7 +8,7 @@ const Signin = ({ setSigned }) => {
   const getInfo = (e) => {
     e.preventDefault();
 
-    if (nameRef.current.value == "abdusattarov" && emailRef.current.value == "mohirjon") {
+    if (nameRef.current.value == "admin" && emailRef.current.value == "1234") {
       setSigned(true)
       nameRef.current.value = ""
       emailRef.current.value = ""
